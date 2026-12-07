@@ -1,4 +1,4 @@
-﻿// ========================================================
+// ========================================================
 // 1. PORTFOLIO GRID, TVC REELS SHOWCASE & MODAL PLAYER
 // ========================================================
 const grid = document.getElementById('grid');
@@ -29,7 +29,7 @@ function render(c) {
     const th = p.thumb || (id ? `https://img.youtube.com/vi/${id}/hqdefault.jpg` : '');
     const d = document.createElement('div');
     d.className = 'item' + (p.isVertical ? ' item-vertical' : '');
-    const catName = p.cat === 'tvc' ? 'TVC Biển Số' : (p.cat === 'anime' ? 'Hoạt hình AI' : p.cat);
+    const catName = p.cat === 'tvc' ? 'TVC Biển Số' : (p.cat === 'ads' ? 'TVC Dược Phẩm' : (p.cat === 'anime' ? 'Hoạt hình AI' : p.cat));
     d.innerHTML = `
       ${th ? `<img loading="lazy" src="${th}" alt="${p.title}">` : ''}
       <div class="ov">
@@ -359,186 +359,33 @@ class ParticleFX {
 }
 
 // ========================================================
-// 5. CINEMATIC TRAILER SCENES CONFIG
+// 5. NGUYỄN TUẤN HƯNG · PERSONAL SHOWREEL 2026 PLAYER (SILENT)
 // ========================================================
-const TRAILER_SCENES = [
-  {
-    type: 'count',
-    dur: 1.8
-  },
-  {
-    type: 'title',
-    dur: 2.2,
-    badge: 'OFFICIAL SHOWREEL 2026',
-    title: 'NGUYỄN TUẤN HƯNG',
-    sub: 'VIDEO EDITOR & AI CREATOR • HỆ THỐNG 6 KÊNH YOUTUBE AI'
-  },
-  {
-    type: 'video',
-    src: 'assets/sonic.mp4',
-    badge: 'KEN SONIC // AI 3D',
-    color: '#00d2ff',
-    aura: 'aura-sonic',
-    title: 'SIÊU TỐC ĐỘ SHADOW',
-    sub: 'Sonic The Hedgehog x Shadow 100% bằng AI',
-    dur: 3.0
-  },
-  {
-    type: 'video',
-    src: 'assets/mario.mp4',
-    badge: 'KEN MARIO // ACTION',
-    color: '#ff3b30',
-    aura: 'aura-mario',
-    title: 'ĐẠI CHIẾN RỒNG LỬA',
-    sub: 'Mario & Bowser kịch tính đến từng khung hình',
-    dur: 3.0
-  },
-  {
-    type: 'video',
-    src: 'assets/football1.mp4',
-    badge: 'KEN FOOTBALL // SPEED',
-    color: '#10b981',
-    aura: 'aura-football',
-    title: 'SIÊU KINH ĐIỂN TỐC ĐỘ',
-    sub: 'Ronaldo vs Messi trên mọi địa hình hiểm trở',
-    dur: 3.0
-  },
-  {
-    type: 'video',
-    src: 'assets/tomjerry.mp4',
-    badge: 'TOM & JERRY // CHASE',
-    color: '#f59e0b',
-    aura: 'aura-tomjerry',
-    title: 'CUỘC ĐUA KỲ THÚ',
-    sub: 'Băng qua bão tuyết & đối đầu quái thú sa mạc',
-    dur: 3.0
-  },
-  {
-    type: 'video',
-    src: 'assets/spider.mp4',
-    badge: 'KEN SPIDER // HERO',
-    color: '#e11d48',
-    aura: 'aura-spider',
-    title: 'ĐẤU TRƯỜNG THẦN THOẠI',
-    sub: 'Spider-Man x Venom siêu kịch tính với mô-tô thần',
-    dur: 3.0
-  },
-  {
-    type: 'tvc_montage',
-    badge: '5X VERTICAL SHOWCASE // 9:16 TVC',
-    title: 'BỘ SƯU TẬP TVC BIỂN SỐ XE VIP',
-    sub: '5 TVC Chuẩn Tỷ Lệ Smartphone • Biển Số Đẹp Thái Nguyên',
-    dur: 3.6,
-    videos: [
-      {
-        src: 'assets/drive/tvc_9232.mp4',
-        thumb: 'assets/drive/tvc_9232_thumb.jpg',
-        badge: 'SHOWROOM VIP',
-        badgeClass: 'gold',
-        dur: '01:13',
-        client: 'BIỂN SỐ ĐẸP THÁI NGUYÊN',
-        title: 'TVC Showroom Biển Đẹp'
-      },
-      {
-        src: 'assets/drive/tvc_fake1.mp4',
-        thumb: 'assets/drive/tvc_fake1_thumb.jpg',
-        badge: 'KHO SỐ PHONG THỦY',
-        dur: '01:11',
-        client: 'BIỂN SỐ ĐẸP THÁI NGUYÊN',
-        title: 'TVC Đẹp Hơn Mỗi Hành Trình'
-      },
-      {
-        src: 'assets/drive/tvc_0202.mp4',
-        thumb: 'assets/drive/tvc_0202_thumb.jpg',
-        badge: 'BIỂN ĐẸP VIP',
-        dur: '00:43',
-        client: 'BIỂN SỐ ĐẸP THÁI NGUYÊN',
-        title: 'TVC Biển Đẹp 20B - 198.99'
-      },
-      {
-        src: 'assets/drive/tvc_0922.mp4',
-        thumb: 'assets/drive/tvc_0922_thumb.jpg',
-        badge: 'REELS & TIKTOK ADS',
-        dur: '00:31',
-        client: 'BIỂN SỐ ĐẸP THÁI NGUYÊN',
-        title: 'TVC Biển Đẹp 20A - 068.68'
-      },
-      {
-        src: 'assets/drive/tvc_3.mp4',
-        thumb: 'assets/drive/tvc_3_thumb.jpg',
-        badge: 'XE SANG & BIỂN SỐ',
-        dur: '00:35',
-        client: 'BIỂN SỐ ĐẸP THÁI NGUYÊN',
-        title: 'TVC Xe Sang Đi Kèm Biển Số'
-      }
-    ]
-  },
-  {
-    type: 'climax',
-    dur: 7.0,
-    title: 'NGUYỄN TUẤN HƯNG',
-    slogan: 'BIẾN MỌI Ý TƯỞNG THÀNH SIÊU PHẨM TRIỆU VIEW'
-  }
-];
-
 class TrailerPlayer {
   constructor() {
     this.overlay = document.getElementById('trailer');
-    this.stage = document.getElementById('trailer-stage');
+    this.video = document.getElementById('showreel-video');
     this.bar = document.getElementById('trailer-bar');
-    this.flash = document.getElementById('trailer-flash');
-    this.timecode = document.getElementById('hud-timecode');
-    this.audio = document.getElementById('trailer-audio');
     this.skipBtn = document.getElementById('skip-btn');
-    this.canvas = document.getElementById('trailer-canvas');
-    this.particles = new ParticleFX(this.canvas);
     this.replayBtns = [
       document.getElementById('replay-btn'),
       document.getElementById('hero-trailer-btn')
     ].filter(Boolean);
-
-    this.sfx = new SoundFXEngine();
-    this.audioUnlocked = false;
-    this.currentIndex = 0;
-    this.timer = null;
-    this.countInterval = null;
     this.animFrame = null;
-    this.startTime = 0;
-    this.totalDuration = TRAILER_SCENES.reduce((sum, s) => sum + s.dur, 0);
+    this.endTimer = null;
 
+    if (!this.overlay || !this.video) return;
+    this.video.muted = true;
     this.initEvents();
 
-    // Tự động chạy nếu chưa xem trong phiên này
-    if (sessionStorage.getItem('seen_trailer_v10')) {
-      this.stop();
+    if (sessionStorage.getItem('seen_personal_showreel_v3')) {
+      this.stop(true);
     } else {
       this.play();
     }
   }
 
-  unlockAudio() {
-    if (this.audioUnlocked) return;
-    this.audioUnlocked = true;
-    this.sfx.ensureContext();
-    if (this.audio) {
-      const targetTime = Math.max(0, (performance.now() - this.startTime) / 1000);
-      if (Math.abs(this.audio.currentTime - targetTime) > 0.5) {
-        this.audio.currentTime = targetTime;
-      }
-      this.audio.play().catch(() => {});
-    }
-  }
-
   initEvents() {
-    const handleUserGesture = () => {
-      this.unlockAudio();
-    };
-
-    // Bất kỳ tương tác tự nhiên nào trên màn hình đều kích hoạt âm thanh ngay
-    window.addEventListener('click', handleUserGesture, { capture: true });
-    window.addEventListener('pointerdown', handleUserGesture, { capture: true });
-    window.addEventListener('keydown', handleUserGesture, { capture: true });
-
     if (this.skipBtn) {
       this.skipBtn.onclick = (e) => {
         e.stopPropagation();
@@ -546,358 +393,76 @@ class TrailerPlayer {
       };
     }
 
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !this.overlay.classList.contains('hidden')) {
+        this.stop();
+      }
+    });
+
+    this.video.addEventListener('ended', () => {
+      if (this.bar) this.bar.style.transform = 'scaleX(1)';
+      this.endTimer = setTimeout(() => this.stop(), 350);
+    });
+
     this.replayBtns.forEach(btn => {
       btn.onclick = () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
-        this.audioUnlocked = false;
-        this.unlockAudio();
         this.play();
       };
     });
   }
 
-  triggerFlash(isHeavy = false) {
-    if (this.flash) {
-      this.flash.classList.remove('active');
-      void this.flash.offsetWidth; // reflow
-      this.flash.classList.add('active');
-    }
-
-    if (this.stage) {
-      this.stage.classList.remove('shake');
-      void this.stage.offsetWidth;
-      this.stage.classList.add('shake');
-    }
-
-    if (this.particles) {
-      const centerX = window.innerWidth / 2;
-      const centerY = window.innerHeight / 2;
-      this.particles.burst(centerX, centerY, isHeavy ? 65 : 25);
-    }
-
-    if (isHeavy) {
-      this.sfx.playImpact();
-    } else {
-      this.sfx.playWhoosh();
-    }
-  }
-
   play() {
-    clearTimeout(this.timer);
-    clearInterval(this.countInterval);
+    clearTimeout(this.endTimer);
     cancelAnimationFrame(this.animFrame);
 
     document.body.style.overflow = 'hidden';
+    document.body.classList.add('showreel-open');
+    this.overlay.style.transition = 'opacity 0.35s ease, transform 0.35s ease';
     this.overlay.style.transform = 'none';
     this.overlay.classList.remove('hidden');
-    this.currentIndex = 0;
-    this.startTime = performance.now();
-    this.updateProgress();
 
-    if (this.audio) {
-      this.audio.currentTime = 0;
-      this.audio.play().then(() => {
-        this.audioUnlocked = true;
-      }).catch(() => {
-        // Tự động giải phóng ngay khi người dùng chạm chuột
-      });
+    if (this.bar) this.bar.style.transform = 'scaleX(0)';
+    this.video.muted = true;
+    if (this.video.currentTime > 0.05) {
+      this.video.currentTime = 0;
     }
+    this.video.play().catch(() => {});
 
-    this.sfx.ensureContext();
-    this.renderScene(0);
+    this.updateProgress();
   }
 
   updateProgress() {
-    const elapsed = (performance.now() - this.startTime) / 1000;
-    const pct = Math.min(100, (elapsed / this.totalDuration) * 100);
-    this.bar.style.width = pct + '%';
-
-    // Cập nhật timecode điện ảnh chuẩn 60 FPS
-    if (this.timecode) {
-      const sec = Math.floor(elapsed);
-      const frame = Math.floor((elapsed % 1) * 60);
-      const sStr = String(sec).padStart(2, '0');
-      const fStr = String(frame).padStart(2, '0');
-      this.timecode.textContent = `00:00:${sStr}:${fStr}`;
-    }
-
-    if (elapsed < this.totalDuration && !this.overlay.classList.contains('hidden')) {
-      this.animFrame = requestAnimationFrame(() => this.updateProgress());
-    }
+    if (!this.video || this.overlay.classList.contains('hidden')) return;
+    const dur = this.video.duration || 29.67;
+    const ratio = Math.min(1, Math.max(0, this.video.currentTime / dur));
+    if (this.bar) this.bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    this.animFrame = requestAnimationFrame(() => this.updateProgress());
   }
 
-  renderScene(idx) {
-    if (idx >= TRAILER_SCENES.length) {
-      this.stop();
-      return;
-    }
-
-    this.currentIndex = idx;
-    const scene = TRAILER_SCENES[idx];
-    this.stage.innerHTML = '';
-
-    const el = document.createElement('div');
-    el.className = 'tr-scene';
-
-    if (scene.type === 'count') {
-      this.triggerFlash(true);
-      el.innerHTML = `
-        <div class="count-box">
-          <div class="count-radar-ring"></div>
-          <span id="tr-count-txt" class="count-num">3</span>
-          <span class="count-sub">SYSTEM READY // ACTION INCOMING</span>
-        </div>
-      `;
-      this.stage.appendChild(el);
-      requestAnimationFrame(() => el.classList.add('active'));
-
-      this.sfx.playBeep(600, 0.1);
-      let num = 3;
-      const countTxt = el.querySelector('#tr-count-txt');
-      this.countInterval = setInterval(() => {
-        num--;
-        if (num === 2) {
-          countTxt.textContent = '2';
-          this.sfx.playBeep(700, 0.1);
-        } else if (num === 1) {
-          countTxt.textContent = '1';
-          this.sfx.playBeep(850, 0.1);
-        } else if (num === 0) {
-          countTxt.textContent = 'ACTION!';
-          countTxt.style.color = 'var(--c)';
-          countTxt.style.fontSize = 'clamp(4rem, 14vw, 8rem)';
-          this.triggerFlash(true);
-        } else {
-          clearInterval(this.countInterval);
-        }
-      }, 650);
-
-    } else if (scene.type === 'title') {
-      this.triggerFlash(false);
-      el.innerHTML = `
-        <div class="trailer-title">
-          <span class="tr-badge" style="border-color: rgba(34, 211, 238, 0.6); color: #22d3ee; background: rgba(34, 211, 238, 0.12); margin-bottom: 16px;">
-            ${scene.badge || 'OFFICIAL SHOWREEL 2026'}
-          </span>
-          <h1>${scene.title}</h1>
-          <p>${scene.sub}</p>
-        </div>
-      `;
-      this.stage.appendChild(el);
-      requestAnimationFrame(() => el.classList.add('active'));
-
-    } else if (scene.type === 'video') {
-      this.triggerFlash(true);
-
-      const vid = document.createElement('video');
-      vid.className = 'tr-media';
-      vid.src = scene.src;
-      vid.muted = true;
-      vid.playsInline = true;
-      vid.autoplay = true;
-      vid.loop = true;
-      vid.currentTime = 0;
-
-      el.appendChild(vid);
-      el.innerHTML += `
-        <div class="tr-shade"></div>
-        <div class="tr-aura ${scene.aura || ''}"></div>
-        <div class="tr-content tr-bottom">
-          <span class="tr-badge" style="background:${scene.color}33; color:${scene.color}; border:1px solid ${scene.color}">
-            ${scene.badge}
-          </span>
-          <h2 class="tr-title" style="color:#fff">${scene.title}</h2>
-          <p class="tr-sub">${scene.sub}</p>
-        </div>
-      `;
-      this.stage.appendChild(el);
-
-      requestAnimationFrame(() => {
-        el.classList.add('active');
-        const v = el.querySelector('video');
-        if (v) v.play().catch(() => {});
-      });
-
-    } else if (scene.type === 'tvc_montage') {
-      this.triggerFlash(true);
-      this.sfx.playWhoosh();
-      if (this.particles) {
-        this.particles.burst(window.innerWidth / 2, window.innerHeight / 2, 70, [
-          '#fef08a', '#f59e0b', '#38bdf8', '#ffffff'
-        ]);
-      }
-
-      el.innerHTML = `
-        <div class="tr-shade" style="background: radial-gradient(circle at center, rgba(15,23,42,0.4) 0%, rgba(0,0,0,0.95) 100%)"></div>
-        <div class="tvc-montage-container">
-          <div class="tvc-montage-header">
-            <span class="tr-badge montage-badge">${scene.badge}</span>
-            <h2 class="tr-title montage-title">${scene.title}</h2>
-            <p class="tr-sub montage-sub">${scene.sub}</p>
-          </div>
-          <div class="tvc-montage-grid">
-            ${scene.videos.map((v, i) => `
-              <div class="tvc-phone-card" style="animation-delay: ${i * 0.08}s">
-                <div class="tvc-phone-inner">
-                  <img class="tvc-phone-img" src="${v.thumb}" alt="${v.title}">
-                  <video class="tvc-phone-vid" src="${v.src}" poster="${v.thumb}" muted playsinline loop autoplay preload="auto"></video>
-                  <div class="tvc-phone-top">
-                    <span class="tvc-top-badge ${v.badgeClass || ''}">${v.badge}</span>
-                    <span class="tvc-top-dur">${v.dur}</span>
-                  </div>
-                  <div class="tvc-phone-play">▶</div>
-                  <div class="tvc-phone-info">
-                    <div class="tvc-phone-client">${v.client}</div>
-                    <div class="tvc-phone-name">${v.title}</div>
-                  </div>
-                  <div class="tvc-phone-glow"></div>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-      `;
-      this.stage.appendChild(el);
-
-      requestAnimationFrame(() => {
-        el.classList.add('active');
-        const vids = el.querySelectorAll('video');
-        vids.forEach(v => {
-          v.currentTime = 0;
-          v.play().catch(() => {});
-        });
-      });
-
-    } else if (scene.type === 'climax') {
-      this.triggerFlash(true);
-      this.sfx.playClimaxSwell();
-
-      if (this.particles) {
-        this.particles.burst(window.innerWidth / 2, window.innerHeight / 2, 90, [
-          '#22d3ee', '#ffffff', '#c084fc', '#f59e0b', '#ec4899'
-        ]);
-      }
-
-      el.innerHTML = `
-        <div class="climax-box">
-          <div class="climax-rays"></div>
-          <div class="climax-ring"></div>
-          <div class="climax-ring-outer"></div>
-          
-          <!-- LEFT COLUMN: CINEMATIC CREDENTIALS & BRANDING -->
-          <div class="climax-col-text">
-            <div class="climax-badge">
-              <span>★</span> OFFICIAL SHOWREEL 2026 <span>★</span>
-            </div>
-
-            <h1 class="climax-name">
-              ${scene.title}
-            </h1>
-
-            <div class="climax-roles">
-              <span class="role-pill">AI VIDEO DIRECTOR</span>
-              <span class="role-pill">CINEMATIC TVC CREATOR</span>
-              <span class="role-pill">KỸ XẢO HOẠT HÌNH 4K</span>
-            </div>
-
-            <p class="climax-slogan">
-              "${scene.slogan}"
-            </p>
-
-            <div class="climax-tools">
-              <span class="climax-tool-pill"><img src="assets/logos/capcut.svg" alt="CapCut"> CapCut PC</span>
-              <span class="climax-tool-pill"><img src="assets/logos/vbee.svg" alt="Vbee"> Vbee AI</span>
-              <span class="climax-tool-pill"><img src="assets/logos/suno.svg" alt="Suno"> Suno</span>
-              <span class="climax-tool-pill"><img src="assets/logos/veo.svg" alt="Veo 3"> Veo 3</span>
-              <span class="climax-tool-pill"><img src="assets/logos/kling.svg" alt="Kling"> Kling AI</span>
-              <span class="climax-tool-pill"><img src="assets/logos/muse.svg" alt="Muse"> Muse</span>
-            </div>
-
-            <div class="climax-metrics">
-              <div class="metric-item"><b>50+</b><span>Dự án</span></div>
-              <div class="metric-sep">•</div>
-              <div class="metric-item"><b>6 KÊNH</b><span>YouTube AI</span></div>
-              <div class="metric-sep">•</div>
-              <div class="metric-item"><b>1+ NĂM</b><span>Thực chiến</span></div>
-              <div class="metric-sep">•</div>
-              <div class="metric-item"><b>100%</b><span>Sáng tạo</span></div>
-            </div>
-
-            <button id="climax-cta-btn" class="climax-cta">
-              <span>KHÁM PHÁ PORTFOLIO NGAY</span>
-              <span>➔</span>
-            </button>
-          </div>
-
-          <!-- RIGHT COLUMN: PROMINENT LARGE PORTRAIT SHOWCASE -->
-          <div class="climax-col-visual">
-            <div class="climax-portrait-stage">
-              <div class="climax-portrait-halo"></div>
-              <div class="climax-portrait-ring ring-1"></div>
-              <div class="climax-portrait-ring ring-2"></div>
-              
-              <div class="climax-portrait-frame">
-                <img src="assets/avatar_portrait.png" alt="Nguyễn Tuấn Hưng" class="climax-portrait-img">
-              </div>
-
-              <div class="climax-director-badge">
-                <span class="director-pulse"></span>
-                <span>NGUYỄN TUẤN HƯNG // CREATIVE LEAD</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      `;
-      this.stage.appendChild(el);
-      requestAnimationFrame(() => {
-        el.classList.add('active');
-        const ctaBtn = el.querySelector('#climax-cta-btn');
-        if (ctaBtn) {
-          ctaBtn.onclick = (e) => {
-            e.stopPropagation();
-            this.stop();
-          };
-        }
-      });
-    }
-
-    this.timer = setTimeout(() => {
-      this.renderScene(idx + 1);
-    }, scene.dur * 1000);
-  }
-
-  stop() {
-    clearTimeout(this.timer);
-    clearInterval(this.countInterval);
+  stop(instant = false) {
+    clearTimeout(this.endTimer);
     cancelAnimationFrame(this.animFrame);
 
-    if (this.audio) {
+    if (this.video) {
       try {
-        this.audio.pause();
-        this.audio.currentTime = 0;
-      } catch(e) {}
+        this.video.pause();
+      } catch (e) {}
     }
 
-    sessionStorage.setItem('seen_trailer_v10', '1');
-    this.overlay.style.transition = 'opacity 0.6s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
-    this.overlay.style.transform = 'scale(1.1)';
+    sessionStorage.setItem('seen_personal_showreel_v3', '1');
+    document.body.classList.remove('showreel-open');
+    if (instant) {
+      this.overlay.style.transition = 'none';
+    } else {
+      this.overlay.style.transition = 'opacity 0.55s ease, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1)';
+      this.overlay.style.transform = 'scale(1.04)';
+    }
     this.overlay.classList.add('hidden');
     document.body.style.overflow = '';
-
-    // Dừng tất cả video đang chạy ngầm trong stage
-    const vids = this.stage.querySelectorAll('video');
-    vids.forEach(v => {
-      try { v.pause(); } catch(e) {}
-    });
-    setTimeout(() => {
-      if (this.overlay.classList.contains('hidden')) {
-        this.stage.innerHTML = '';
-      }
-    }, 700);
   }
 }
 
-// Khởi chạy Trailer
 const trailerPlayer = new TrailerPlayer();
 
 // ========================================================
@@ -1114,7 +679,7 @@ class MultiThemeEngine {
 
     window.addEventListener('pointerdown', (e) => {
       // Don't trigger canvas click burst if clicking inside trailer HUD or video modal
-      if (e.target.closest('#modal') || e.target.closest('#trailer-overlay')) return;
+      if (e.target.closest('#modal') || e.target.closest('#trailer')) return;
       this.spawnClickFX(e.clientX, e.clientY);
     });
 
@@ -1661,8 +1226,10 @@ class MultiThemeEngine {
   }
 
   loop() {
-    this.drawBackground();
-    this.drawClickFX();
+    if (!document.body.classList.contains('showreel-open')) {
+      this.drawBackground();
+      this.drawClickFX();
+    }
     requestAnimationFrame(() => this.loop());
   }
 }
@@ -1738,5 +1305,4 @@ if (document.readyState === 'loading') {
 } else {
   initFramelessHero();
 }
-
 

@@ -3533,3 +3533,164 @@ html, body {
 }
 
 
+
+
+/* ============ KHO NGÁCH KENMMO (COMPACT 6-CARD PREVIEW) ============ */
+.niche-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 auto 24px; }
+.niche-filters button {
+  background: var(--bg-card); color: var(--t-dim); border: 1px solid var(--border);
+  padding: 7px 15px; border-radius: 999px; cursor: pointer; font: 600 13px var(--font-body);
+  transition: all .25s ease; backdrop-filter: blur(10px);
+}
+.niche-filters button small { opacity: .6; margin-left: 4px; font-weight: 500; }
+.niche-filters button:hover { color: var(--t); border-color: var(--p); }
+.niche-filters button.on { background: var(--p); color: var(--bg); border-color: var(--p); }
+.niche-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 920px) { .niche-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 580px) { .niche-grid { grid-template-columns: 1fr; } }
+.niche-card {
+  position: relative; display: flex; flex-direction: column; gap: 7px;
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
+  padding: 16px 18px; overflow: hidden; backdrop-filter: blur(14px);
+  transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+.niche-card::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle at 20% 0%, color-mix(in srgb, var(--p) 22%, transparent), transparent 60%);
+  transition: opacity .3s ease;
+}
+.niche-card:hover { transform: translateY(-4px); border-color: var(--p); box-shadow: 0 14px 32px -16px color-mix(in srgb, var(--p) 55%, transparent); }
+.niche-card:hover::before { opacity: 1; }
+.niche-top { display: flex; justify-content: space-between; align-items: center; }
+.niche-no { font: 700 12px 'Space Grotesk', monospace; color: var(--t-dim); letter-spacing: 1px; opacity: .75; }
+.niche-tag { font-size: 10.5px; font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase; color: var(--p); }
+.niche-card h3 { margin: 0; font-size: 16.5px; line-height: 1.3; color: var(--t); }
+.niche-card p {
+  margin: 0; font-size: 13px; line-height: 1.5; color: var(--t-dim); flex: 1;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.niche-bottom {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  padding-top: 9px; margin-top: 2px; border-top: 1px dashed var(--border);
+}
+.niche-spec { font: 600 11.5px 'Space Grotesk', monospace; color: var(--t-dim); }
+.niche-foot { display: flex; flex-wrap: wrap; gap: 6px; }
+.niche-foot .btn-sm { text-decoration: none; font-size: 12.5px; }
+.niche-go { color: var(--t) !important; font-weight: 600; }
+.niche-go:hover { color: var(--p) !important; }
+.niche-more-wrap { display: flex; justify-content: center; margin-top: 22px; }
+.niche-more-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 24px; border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.niche-more-arrow { transition: transform .25s ease; }
+.niche-more-btn:hover .niche-more-arrow { transform: translateY(2px); }
+
+/* Nav gọn hơn khi thêm mục Kho Ngách */
+@media (max-width: 1240px) {
+  #theme-label { display: none; }
+  nav { gap: 12px; }
+}
+.niche-foot .text-dim { color: var(--t-dim) !important; opacity: .7; cursor: default; border-style: dashed; }
+
+/* Căn đều 3 thẻ TVC Dược Phẩm ở màn lớn */
+@media (min-width: 960px) {
+  #pharma-reels {
+    grid-template-columns: repeat(3, minmax(0, 320px));
+    justify-content: center;
+  }
+}
+
+/* ============ NGUYỄN TUẤN HƯNG · PERSONAL SHOWREEL 2026 ============ */
+.trailer.showreel-mode {
+  background: #020305;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.showreel-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  background: #020305;
+}
+.showreel-controls {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.showreel-controls .trailer-skip {
+  background: rgba(8, 12, 22, 0.78);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  letter-spacing: 1px;
+  font-size: 0.78rem;
+  padding: 8px 16px;
+}
+.showreel-controls .showreel-mute.is-muted {
+  background: #38bdf8;
+  color: #040509;
+  border-color: #a5f3fc;
+  animation: showreelPulse 1.8s ease-in-out infinite;
+}
+@keyframes showreelPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.55); }
+  50% { box-shadow: 0 0 0 10px rgba(56, 189, 248, 0); }
+}
+.trailer-progress.showreel-progress {
+  bottom: 0;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.14);
+  z-index: 30;
+}
+.trailer-progress.showreel-progress #trailer-bar {
+  background: linear-gradient(90deg, #38bdf8, #f8fafc, #f6c86a);
+}
+@media (max-width: 640px) {
+  .showreel-controls {
+    top: 14px;
+    right: 14px;
+    gap: 8px;
+  }
+  .showreel-controls .trailer-skip {
+    padding: 6px 12px;
+    font-size: 0.72rem;
+  }
+}
+
+.trailer.showreel-mode {
+  transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0s;
+}
+.trailer.hidden {
+  visibility: hidden;
+  transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0.4s;
+}
+.trailer.hidden,
+.trailer.hidden * {
+  pointer-events: none !important;
+}
+
+/* Tối ưu 60fps mượt tuyệt đối khi phát Showreel: tắt vẽ ngầm & chạy thanh tiến trình bằng GPU */
+.showreel-video {
+  will-change: transform;
+  transform: translateZ(0);
+}
+.trailer-progress.showreel-progress #trailer-bar {
+  width: 100% !important;
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+  transition: none !important;
+}
+body.showreel-open .cat-eye-bg,
+body.showreel-open .click-fx-canvas,
+body.showreel-open .blob {
+  visibility: hidden !important;
+  animation-play-state: paused !important;
+}

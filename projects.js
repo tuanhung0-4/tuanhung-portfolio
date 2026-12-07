@@ -59,6 +59,41 @@ const PROJECTS = [
     isVertical: true
   },
 
+  // --- TVC QUẢNG CÁO DƯỢC PHẨM (GOOGLE DRIVE) ---
+  {
+    title: "TVC Dược Phẩm - 3 Dấu Hiệu Viêm Xoang Mãn Tính",
+    cat: "ads",
+    client: "TVC Dược Phẩm & Sức Khỏe (AI 9:16)",
+    desc: "Diễn xuất nhân vật AI chân thực kết hợp kịch bản nỗi đau & giải pháp xịt xoang chuyển đổi cao.",
+    video: "assets/duocpham/pharma_1.mp4",
+    thumb: "assets/duocpham/pharma_1_thumb.jpg",
+    badge: "★ Dược Phẩm AI",
+    duration: "00:31",
+    isVertical: true
+  },
+  {
+    title: "TVC Dược Phẩm - Cảnh Báo Dịch Mủ Lan Tai Mắt Họng",
+    cat: "ads",
+    client: "TVC Dược Phẩm & Sức Khỏe (VFX 3D)",
+    desc: "Kỹ xảo CGI y khoa trực quan hóa đường lây lan vi khuẩn viêm xoang & hành trình hồi phục.",
+    video: "assets/duocpham/pharma_2.mp4",
+    thumb: "assets/duocpham/pharma_2_thumb.jpg",
+    badge: "VFX Y Khoa 3D",
+    duration: "00:45",
+    isVertical: true
+  },
+  {
+    title: "TVC Dược Phẩm - Mô Phỏng 3D Giải Phẫu Xoang & Não",
+    cat: "ads",
+    client: "TVC Dược Phẩm & Sức Khỏe (3D Medical)",
+    desc: "Đồ họa giải phẫu 3D sắc nét chỉ rõ vách ngăn mỏng vùng xoang trán - xoang sàng chuẩn y khoa.",
+    video: "assets/duocpham/pharma_3.mp4",
+    thumb: "assets/duocpham/pharma_3_thumb.jpg",
+    badge: "Giải Phẫu 3D AI",
+    duration: "00:40",
+    isVertical: true
+  },
+
   // --- SERIES HOẠT HÌNH & KỸ XẢO AI (YOUTUBE) ---
   {
     title: "Ken Sonic - Tốc Độ & Đường Đua Shadow",
@@ -129,8 +164,8 @@ const PROJECTS = [
 ];
 
 const CATS = {
-  all: "Tất cả (11)",
+  all: "Tất cả (14)",
   tvc: "TVC Biển Số (5)",
-  ads: "TVC Quảng Cáo (Sắp có)",
+  ads: "TVC Dược Phẩm (3)",
   anime: "Hoạt hình AI (6)"
 };
